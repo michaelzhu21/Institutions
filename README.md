@@ -15,7 +15,7 @@ To run it locally, serve this folder from any static host. The game fetches `dat
 
 ## The prompt bank
 
-`data.json` holds 1,219 prompts: 1,019 regular prompts and 200 letter twists. Regular prompts have at least 200 accepted answers each, except closed sets such as countries, capitals, U.S. state capitals, territories, former countries and chemical elements. Every prompt passes one test: a typical 18–35-year-old can name at least 3 answers. Prompts that failed it (old single movie years, team rosters, small-country cities and the like) were cut or merged into broader ones, such as "a movie made before 1960" or "a city in Eastern Europe".
+`data.json` holds 1,306 prompts: 1,019 regular prompts and 287 letter twists. Regular prompts have at least 200 accepted answers each, except closed sets such as countries, capitals, U.S. state capitals, territories, former countries and chemical elements. Every prompt passes one test: a typical 18–35-year-old can name at least 3 answers. Prompts that failed it (old single movie years, team rosters, small-country cities and the like) were cut or merged into broader ones, such as "a movie made before 1960" or "a city in Eastern Europe".
 
 | Source | Prompts | How rarity is ranked |
 |---|---|---|
@@ -26,7 +26,7 @@ To run it locally, serve this folder from any static host. The game fetches `dat
 | U.S. baby names, 1880–2008 | 59 | Total popularity |
 | Cities and towns (GeoNames cities500, every place with 500+ people, no cap), including the whole world and every state or provincial capital | 42 | Population |
 | Countries, capitals, territories, former countries and U.S. state capitals (hand-curated, including de facto states such as Somaliland and Transnistria and territory capitals such as Nuuk and Adamstown) | 6 | Hand-tiered |
-| Letter twists on other prompts (see below) | 200 | The parent prompt's ranking |
+| Letter twists on other prompts (see below) | 287 | The parent prompt's ranking |
 | Books (goodbooks-10k) | 12 | Ratings count |
 | Pro athletes: MLB (Lahman), NBA (Basketball-Reference mirror), NFL (nflverse) | 12 | Career length or points within each league, with a hand-picked list of stars on top |
 | Pokémon | 1 | Curated fame list |
@@ -42,6 +42,8 @@ The 40 city and town prompts are then rebuilt by `tools/cities500.py`, from geon
 
 ### Letter twists
 
-Krillion-style twists on other prompts: "a city in Europe ending in -burg", "a country that starts with C", "a dog breed ending in terrier", "a disease ending in -itis", "a chemical element named after a place", "a Hollywood actor whose first and last names start with the same letter". `tools/derive.py` builds them. Each twist stores only its parent prompt and a pattern. The game filters the parent's answers when the twist comes up and keeps the parent's rarity order, so the twists add almost nothing to `data.json`. A twist is kept only if a typical player knows at least 4 of its answers (3 for small closed sets). It also needs enough answers: 40 for city twists, 100 for other topics, and 25 for suffix rules like "-terrier". If you name a real answer that breaks the rule, the game says so instead of autocorrecting it into something else.
+Krillion-style twists on other prompts: "a city in Europe ending in -burg", "a country that starts with C", "a dog breed ending in terrier", "a disease ending in -itis", "a chemical element named after a place", "a Hollywood actor whose first and last names start with the same letter". `tools/derive.py` builds them. Each twist stores only its parent prompt and a pattern. The game filters the parent's answers when the twist comes up and keeps the parent's rarity order, so the twists add almost nothing to `data.json`. A twist is kept only if a typical player knows at least 4 of its answers (3 for small closed sets). It also needs enough answers: 40 for city twists, 100 for other topics, and 25 for suffix rules like "-terrier".
+
+Nature and science also get hand-written twists, kept if they have at least 6 answers and 3 well-known ones: "a fish named after another animal", "a bird that's a kind of owl", "a mushroom with an apostrophe in its name", "a disease named after a person", "a unit named after a person", "a noble gas", "a constellation of the zodiac", plus letter rules on chemical elements and constellations. If you name a real answer that breaks the rule, the game says so instead of autocorrecting it into something else.
 
 Full rebuild order: `gen_all.py`, then `cities500.py <cities500.txt> ../data.json`, `geo_extra.py ../data.json` and `derive.py <cities500.txt> ../data.json`.
