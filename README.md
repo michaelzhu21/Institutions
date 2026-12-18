@@ -30,7 +30,7 @@ To run it locally, serve this folder from any static host. The game fetches `dat
 | Books (goodbooks-10k) | 12 | Ratings count |
 | Pro athletes: MLB (Lahman), NBA (Basketball-Reference mirror), NFL (nflverse) | 12 | Career length or points within each league, with a hand-picked list of stars on top |
 | Pokémon | 1 | Curated fame list |
-| Wordplay (starts with, ends with, rhymes, N-letter words, letter puzzles) | 434 | Word frequency (wordfreq) over an 82k-word dictionary |
+| Wordplay (starts with, ends with, rhymes, N-letter words, letter puzzles) | 434 | Word frequency (wordfreq) over a 325k-word dictionary (see below) |
 
 Sports prompts never stick to one sport. Each one accepts answers from several sports, such as "a stat from baseball, basketball, football, soccer or hockey" or "a player from a Boston team (Red Sox, Celtics, Patriots)".
 
@@ -46,4 +46,15 @@ Krillion-style twists on other prompts: "a city in Europe ending in -burg", "a c
 
 Nature and science also get hand-written twists, kept if they have at least 6 answers and 3 well-known ones: "a fish named after another animal", "a bird that's a kind of owl", "a mushroom with an apostrophe in its name", "a disease named after a person", "a unit named after a person", "a noble gas", "a constellation of the zodiac", plus letter rules on chemical elements and constellations. If you name a real answer that breaks the rule, the game says so instead of autocorrecting it into something else.
 
-Full rebuild order: `gen_all.py`, then `cities500.py <cities500.txt> ../data.json`, `geo_extra.py ../data.json` and `derive.py <cities500.txt> ../data.json`.
+### The word dictionary
+
+Word prompts ("starts with un", "13 or more letters"...) accept any word in one shared dictionary of 324,637 words. Dictionary.com and Merriam-Webster don't publish their word lists, so `tools/bigdict.py` merges the biggest open lists that track them:
+
+- Merriam-Webster's *Webster's Second New International Dictionary* (1934, public domain, the `web2` file shipped with BSD and macOS).
+- ENABLE, the public-domain Scrabble list.
+- SCOWL up to size 70, the spell-check list behind most open-source spell checkers (npm `wordlist-english`).
+- A hand list of recent additions to Merriam-Webster and Dictionary.com, such as rizz, delulu, doomscroll and situationship.
+
+Proper nouns and slurs are left out. Words are ranked by how often people actually use them (wordfreq), so an obscure Webster's word like "unascertainableness" scores in the Abyss.
+
+Full rebuild order: `gen_all.py`, then `cities500.py <cities500.txt> ../data.json`, `geo_extra.py ../data.json`, `derive.py <cities500.txt> ../data.json` and `bigdict.py ../data.json <web2> <enable1.txt> <wordlist-english/package>`.
