@@ -15,7 +15,7 @@ To run it locally, serve this folder from any static host. The game fetches `dat
 
 ## The prompt bank
 
-`data.json` holds 1,014 prompts. 1,007 have at least 200 accepted answers each; the other 7 are closed sets such as countries, capitals and chemical elements. Every prompt passes one test: a typical 18–35-year-old can name at least 3 answers. Prompts that failed it (old single movie years, team rosters, small-country cities and the like) were cut or merged into broader ones, such as "a movie made before 1960" or "a city in Eastern Europe".
+`data.json` holds 1,219 prompts: 1,019 regular prompts and 200 letter twists. Regular prompts have at least 200 accepted answers each, except closed sets such as countries, capitals, U.S. state capitals, territories, former countries and chemical elements. Every prompt passes one test: a typical 18–35-year-old can name at least 3 answers. Prompts that failed it (old single movie years, team rosters, small-country cities and the like) were cut or merged into broader ones, such as "a movie made before 1960" or "a city in Eastern Europe".
 
 | Source | Prompts | How rarity is ranked |
 |---|---|---|
@@ -24,7 +24,9 @@ To run it locally, serve this folder from any static host. The game fetches `dat
 | American movies (Wikipedia movie data, vega-datasets) | 120 | Article length, cast size and IMDb votes |
 | Hollywood actors (cast lists from the same movie data) | 29 | Combined weight of their films |
 | U.S. baby names, 1880–2008 | 59 | Total popularity |
-| Cities and towns (GeoNames cities500, every place with 500+ people, no cap: about 360,000 answers) | 40 | Population |
+| Cities and towns (GeoNames cities500, every place with 500+ people, no cap), including the whole world and every state or provincial capital | 42 | Population |
+| Countries, capitals, territories, former countries and U.S. state capitals (hand-curated, including de facto states such as Somaliland and Transnistria and territory capitals such as Nuuk and Adamstown) | 6 | Hand-tiered |
+| Letter twists on other prompts (see below) | 200 | The parent prompt's ranking |
 | Books (goodbooks-10k) | 12 | Ratings count |
 | Pro athletes: MLB (Lahman), NBA (Basketball-Reference mirror), NFL (nflverse) | 12 | Career length or points within each league, with a hand-picked list of stars on top |
 | Pokémon | 1 | Curated fame list |
@@ -35,3 +37,11 @@ Sports prompts never stick to one sport. Each one accepts answers from several s
 `tools/` has the generator scripts and the hand-written category files (`cur*.txt`). Running `gen_all.py` rebuilds `data.json`. The scripts expect these downloads in their working folder: the Hot 100 CSV (utdata), baby-names.csv (hadley), movies.json (vega-datasets), pokemon_species.csv (PokeAPI), plus Wikipedia movie data (prust), goodbooks-10k and the Lahman baseball CSVs in a sibling `dl/` folder, and the NBA and NFL player files (with Lahman's HallOfFame.csv) in a sibling `sp/` folder. `keep.py` holds the 18–35 filter. They also need the `wordfreq`, `geonamescache` and `nltk` packages with the WordNet and CMU dict corpora.
 
 The 40 city and town prompts are then rebuilt by `tools/cities500.py`, from geonamescache's bundled cities500 list merged with the `cities500.txt` dump in the npm package `cities-500-structured`. It keeps real neighbourhoods (Hollywood, Harlem, Surry Hills), drops numbered districts and building names, and adds well-known old names (Bombay, Peking, Genf).
+
+`tools/geo_extra.py` then adds every country and capital: de facto states and the UK's nations, the capitals of territories and breakaway states, and the territory, former-country and U.S. state-capital prompts.
+
+### Letter twists
+
+Krillion-style twists on other prompts: "a city in Europe ending in -burg", "a country that starts with C", "a dog breed ending in terrier", "a disease ending in -itis", "a chemical element named after a place", "a Hollywood actor whose first and last names start with the same letter". `tools/derive.py` builds them. Each twist stores only its parent prompt and a pattern. The game filters the parent's answers when the twist comes up and keeps the parent's rarity order, so the twists add almost nothing to `data.json`. A twist is kept only if a typical player knows at least 4 of its answers (3 for small closed sets). It also needs enough answers: 40 for city twists, 100 for other topics, and 25 for suffix rules like "-terrier". If you name a real answer that breaks the rule, the game says so instead of autocorrecting it into something else.
+
+Full rebuild order: `gen_all.py`, then `cities500.py <cities500.txt> ../data.json`, `geo_extra.py ../data.json` and `derive.py <cities500.txt> ../data.json`.
