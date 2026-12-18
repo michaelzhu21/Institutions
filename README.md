@@ -24,7 +24,7 @@ To run it locally, serve this folder from any static host. The game fetches `dat
 | American movies (Wikipedia movie data, vega-datasets) | 120 | Article length, cast size and IMDb votes |
 | Hollywood actors (cast lists from the same movie data) | 29 | Combined weight of their films |
 | U.S. baby names, 1880–2008 | 59 | Total popularity |
-| Cities (geonamescache) | 40 | Population |
+| Cities and towns (GeoNames cities500, every place with 500+ people, no cap: about 360,000 answers) | 40 | Population |
 | Books (goodbooks-10k) | 12 | Ratings count |
 | Pro athletes: MLB (Lahman), NBA (Basketball-Reference mirror), NFL (nflverse) | 12 | Career length or points within each league, with a hand-picked list of stars on top |
 | Pokémon | 1 | Curated fame list |
@@ -33,3 +33,5 @@ To run it locally, serve this folder from any static host. The game fetches `dat
 Sports prompts never stick to one sport. Each one accepts answers from several sports, such as "a stat from baseball, basketball, football, soccer or hockey" or "a player from a Boston team (Red Sox, Celtics, Patriots)".
 
 `tools/` has the generator scripts and the hand-written category files (`cur*.txt`). Running `gen_all.py` rebuilds `data.json`. The scripts expect these downloads in their working folder: the Hot 100 CSV (utdata), baby-names.csv (hadley), movies.json (vega-datasets), pokemon_species.csv (PokeAPI), plus Wikipedia movie data (prust), goodbooks-10k and the Lahman baseball CSVs in a sibling `dl/` folder, and the NBA and NFL player files (with Lahman's HallOfFame.csv) in a sibling `sp/` folder. `keep.py` holds the 18–35 filter. They also need the `wordfreq`, `geonamescache` and `nltk` packages with the WordNet and CMU dict corpora.
+
+The 40 city and town prompts are then rebuilt by `tools/cities500.py`, from geonamescache's bundled cities500 list merged with the `cities500.txt` dump in the npm package `cities-500-structured`. It keeps real neighbourhoods (Hollywood, Harlem, Surry Hills), drops numbered districts and building names, and adds well-known old names (Bombay, Peking, Genf).
