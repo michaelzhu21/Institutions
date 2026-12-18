@@ -1,4 +1,4 @@
-# Deep Cut
+# Venki
 
 An endless rarity quiz. Each prompt asks you to name something (a bird, a 1980s comedy, a Hollywood actor, a word that starts with "un", a classical composer…). Common answers barely score; rare ones sink you deeper. Every prompt hides one **Venki**: the nichest answer on the list, with a fact about it.
 
