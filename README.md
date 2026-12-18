@@ -5,7 +5,7 @@ An endless rarity quiz. Each prompt asks you to name something (a bird, a 1980s 
 - **Tiers:** Shallows 50 m, Reef 120 m, Twilight 250 m, Midnight 450 m, Abyss 700 m, Venki 1,500 m.
 - **Air:** you get 25 seconds per prompt and can guess as often as you like until the air runs out. Small typos are autocorrected (1 letter off for short answers, 2 for 8+ letters, 3 for 13+). Three Twilight-or-deeper catches in a row build a depth streak of up to 3x.
 - **Go deeper:** after a catch you can bet it on one more answer from a deeper tier, with a fresh 25 seconds, which scores 1.5x. Miss or run out of air and you lose the catch.
-- **Modes:** a 5-prompt dive, or an endless descent that lasts until you run out of air. Progress, discoveries ("species") and a Venki logbook are saved in the browser.
+- **Modes:** the **Daily Dive** (the same 5 prompts for everyone each day, picked from the date; one try, with a daily streak and a shareable result), unlimited 5-prompt dives, or an endless descent that lasts until you run out of air. Progress, discoveries ("species") and a Venki logbook are saved in the browser.
 
 ## Play
 
