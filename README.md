@@ -3,8 +3,8 @@
 An endless rarity quiz. Each prompt asks you to name something (a bird, a 1980s comedy, a Hollywood actor, a word that starts with "un", a classical composer…). Common answers barely score; rare ones sink you deeper. Every prompt hides one answer that is **One in a Venki**: the nichest answer on the list, with a fact about it.
 
 - **Tiers:** Shallows 50 m, Reef 120 m, Twilight 250 m, Midnight 450 m, Abyss 700 m, One in a Venki 1,500 m.
-- **Air:** you get 25 seconds per prompt and can guess as often as you like until the air runs out. The clock never pauses, even if you leave or reload, but there is no limit on time between prompts. Small typos are autocorrected (1 letter off for short answers, 2 for 8+ letters, 3 for 13+). Three Twilight-or-deeper catches in a row build a depth streak of up to 3x.
-- **Go deeper:** after a catch you can bet it on one more answer from a deeper tier, with a fresh 25 seconds, which scores 1.5x. Miss or run out of air and you lose the catch.
+- **Air:** you get 25 seconds per prompt and can guess as often as you like until the air runs out. The clock never pauses, even if you leave or reload, but there is no limit on time between prompts. Small typos are autocorrected (1 letter off for short answers, 2 for 8+ letters, 3 for 13+).
+- **Scoring:** your first real answer locks in and scores by its rarity tier: Shallows 50, Reef 120, Twilight 250, Midnight 450, Abyss 700, One in a Venki 1,500. A dive's score is the sum. There are no streak bonuses or multipliers, and wrong guesses cost nothing but air.
 - **Modes:** the **Daily Dive** (the same 5 prompts for everyone each day, switching at midnight U.S. Eastern time; one try, with a daily streak and a shareable result), unlimited 5-prompt dives, or an endless descent that lasts until you run out of air. Progress, discoveries ("species") and a One in a Venki logbook are saved in the browser.
 
 ## Play
