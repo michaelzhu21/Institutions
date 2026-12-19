@@ -1,12 +1,12 @@
 # Institution
 
-An endless rarity quiz. Each prompt asks you to name something (a bird, a 1980s comedy, a Hollywood actor, a word that starts with "un", a classical composer…). Common answers barely score; rare ones rank higher, in five tiers named after colleges.
+A rarity quiz played in 7-question exams. Each prompt asks you to name something (a bird, a 1980s comedy, a Hollywood actor, a word that starts with "un", a classical composer…). Common answers barely score; rare ones rank higher, in five tiers named after colleges.
 
 - **Tiers**, from most common to rarest: UCF +10, FSU +30, UF +60, Duke +85, Princeton +100 (the same points as Krillion).
 - **Time:** you get 25 seconds per question and can guess as often as you like until time runs out. The clock never pauses, even if you leave or reload, but there is no limit on time between prompts. Small typos are autocorrected (1 letter off for short answers, 2 for 8+ letters, 3 for 13+). Capitalization never matters.
 - **Scoring:** your first real answer locks in and scores by its rarity tier. An exam's score is the sum. There are no streak bonuses or multipliers, and wrong guesses cost nothing but time.
 - **Animations:** each tier has its own, kept on the answer and the score: UCF a clean pop, FSU a ring, UF a small spark burst, Duke a double ring and a card glow, Princeton a badge shimmer and a confetti burst. The night campus behind the game drifts toward sunrise as your score climbs.
-- **Modes:** the **Daily Exam** (the same 5 questions for everyone each day, switching at midnight U.S. Eastern time; one try, with a daily streak and a shareable result), unlimited 5-question exams, or endless finals that last until you run out of time. Progress, answers you've found and a transcript of your tier counts are saved in the browser.
+- **Modes:** the **Daily Exam** (the same 7 questions for everyone each day, switching at midnight U.S. Eastern time; one try, with a daily streak and a shareable result) and the **Study Guide**, a 7-question practice exam you can take as many times as you like. Progress, answers you've found and a transcript of your tier counts are saved in the browser.
 
 ## Play
 
