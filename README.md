@@ -1,15 +1,15 @@
-# Venki
+# Institution
 
-An endless rarity quiz. Each prompt asks you to name something (a bird, a 1980s comedy, a Hollywood actor, a word that starts with "un", a classical composer…). Common answers barely score; rare ones sink you deeper. Every prompt hides one answer that is **One in a Venki**: the nichest answer on the list, with a fact about it.
+An endless rarity quiz. Each prompt asks you to name something (a bird, a 1980s comedy, a Hollywood actor, a word that starts with "un", a classical composer…). Common answers barely score; rare ones rank higher, in five tiers named after colleges.
 
-- **Tiers:** Shallows 50 m, Reef 120 m, Twilight 250 m, Midnight 450 m, Abyss 700 m, One in a Venki 1,500 m.
-- **Air:** you get 25 seconds per prompt and can guess as often as you like until the air runs out. The clock never pauses, even if you leave or reload, but there is no limit on time between prompts. Small typos are autocorrected (1 letter off for short answers, 2 for 8+ letters, 3 for 13+).
-- **Scoring:** your first real answer locks in and scores by its rarity tier: Shallows 50, Reef 120, Twilight 250, Midnight 450, Abyss 700, One in a Venki 1,500. A dive's score is the sum. There are no streak bonuses or multipliers, and wrong guesses cost nothing but air.
-- **Modes:** the **Daily Dive** (the same 5 prompts for everyone each day, switching at midnight U.S. Eastern time; one try, with a daily streak and a shareable result), unlimited 5-prompt dives, or an endless descent that lasts until you run out of air. Progress, discoveries ("species") and a One in a Venki logbook are saved in the browser.
+- **Tiers**, from most common to rarest: UCF +10, FSU +30, UF +60, Duke +85, Princeton +100 (the same points as Krillion).
+- **Air:** you get 25 seconds per prompt and can guess as often as you like until the air runs out. The clock never pauses, even if you leave or reload, but there is no limit on time between prompts. Small typos are autocorrected (1 letter off for short answers, 2 for 8+ letters, 3 for 13+). Capitalization never matters.
+- **Scoring:** your first real answer locks in and scores by its rarity tier. A dive's score is the sum. There are no streak bonuses or multipliers, and wrong guesses cost nothing but air.
+- **Modes:** the **Daily Dive** (the same 5 prompts for everyone each day, switching at midnight U.S. Eastern time; one try, with a daily streak and a shareable result), unlimited 5-prompt dives, or an endless descent that lasts until you run out of air. Progress, discoveries ("species") and a logbook of your tier counts are saved in the browser.
 
 ## Play
 
-Play it at **https://michaelzhu21.github.io/OneinaVenki/** once GitHub Pages is on (Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
+Play it at **https://michaelzhu21.github.io/OneinaVenki/** (the repository still has its old name; renaming it on GitHub changes this link) once GitHub Pages is on (Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
 
 To run it locally, serve this folder from any static host. The game fetches `data.json`, so opening `index.html` straight from disk won't work in most browsers. For example, run `python3 -m http.server` here and open http://localhost:8000.
 
@@ -55,6 +55,8 @@ Word prompts ("starts with un", "13 or more letters"...) accept any word in one 
 - SCOWL up to size 70, the spell-check list behind most open-source spell checkers (npm `wordlist-english`).
 - A hand list of recent additions to Merriam-Webster and Dictionary.com, such as rizz, delulu, doomscroll and situationship.
 
-Proper nouns and slurs are left out. Words are ranked by how often people actually use them (wordfreq), so an obscure Webster's word like "unascertainableness" scores in the Abyss.
+Proper nouns and slurs are left out. Words are ranked by how often people actually use them (wordfreq), so an obscure Webster's word like "unascertainableness" scores as a Princeton.
 
-Full rebuild order: `gen_all.py`, then `cities500.py <cities500.txt> ../data.json`, `geo_extra.py ../data.json`, `derive.py <cities500.txt> ../data.json` and `bigdict.py ../data.json <web2> <enable1.txt> <wordlist-english/package>`.
+Webster's 1934 also keeps old spellings that read as typos today, such as "untill" and "begining". With codespell's misspelling list as a fifth argument, `bigdict.py` takes those 313 words out of the dictionary and the game autocorrects them to the modern word.
+
+Full rebuild order: `gen_all.py`, then `cities500.py <cities500.txt> ../data.json`, `geo_extra.py ../data.json`, `derive.py <cities500.txt> ../data.json` and `bigdict.py ../data.json <web2> <enable1.txt> <wordlist-english/package> <codespell dictionary.txt>`.
