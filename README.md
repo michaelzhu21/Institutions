@@ -10,7 +10,7 @@ A rarity quiz played in 7-question exams. Each prompt asks you to name something
 
 ## Play
 
-Play it at **https://michaelzhu21.github.io/OneinaVenki/** (the repository still has its old name; renaming it on GitHub changes this link) once GitHub Pages is on (Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
+Play it at **https://michaelzhu21.github.io/Institutions/** once GitHub Pages is on (Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
 
 To run it locally, serve this folder from any static host. The game fetches `data.json`, so opening `index.html` straight from disk won't work in most browsers. For example, run `python3 -m http.server` here and open http://localhost:8000.
 
